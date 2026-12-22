@@ -44,6 +44,12 @@ Open **[feynman-studio.pages.dev/app](https://feynman-studio.pages.dev/app/)**, 
 
 On Windows and Linux use <kbd>Ctrl</kbd> in place of <kbd>⌘</kbd>. For a finished example, download [showcase.json](https://feynman-studio.pages.dev/showcase.json) and drop it on the canvas. An illustrated guide is inside the app, under **Help**.
 
+**Watch the video**: *GW*, Fan–Migdal and the Dyson equations for electrons and phonons, drawn in two minutes.
+
+<p align="center">
+  <a href="https://feynman-studio.pages.dev/#video"><img src="docs/video.png" width="88%" alt="Play the video: drawing GW, Fan–Migdal and the Dyson equations"></a>
+</p>
+
 ## Draw
 
 <p align="center">

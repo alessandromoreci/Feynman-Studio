@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-AWBYSnRNMR1jhd99G0OUuYxIF2Qpy9bgbVAgNDprHfg=' 'sha256-vHV9toCiBQbWX2IzScFMDASLqJJv3KmPvNlmh0QiGjM=' 'sha256-1UKjmcpdqsHUVupi4Dma8qcyIMYtEZBodxkUJ8HPxj4=' 'sha256-fuHgkRZxQ8FWSNxntfMFdvO16M58LBspWfn3l+kz7DE=' 'sha256-0riaiCL8O8MfU0jtZoA74CFg/RLBM4Zp3haZ48VluAo=' 'sha256-RDjKc0nHnotUJZv5tgayAP6gJmuHG2SAvMHCCUYr244=' 'sha256-pDVP+U/YaK6gzG6qp5pX/aBYhkb8Ru43AKNJ7goRy+Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com data: blob:; worker-src blob:; manifest-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-AWBYSnRNMR1jhd99G0OUuYxIF2Qpy9bgbVAgNDprHfg=' 'sha256-vHV9toCiBQbWX2IzScFMDASLqJJv3KmPvNlmh0QiGjM=' 'sha256-1UKjmcpdqsHUVupi4Dma8qcyIMYtEZBodxkUJ8HPxj4=' 'sha256-fuHgkRZxQ8FWSNxntfMFdvO16M58LBspWfn3l+kz7DE=' 'sha256-0riaiCL8O8MfU0jtZoA74CFg/RLBM4Zp3haZ48VluAo=' 'sha256-RTCJX8xYwSqShdYLH65SfcY6Av3gZMM7dzsnipR4HNM=' 'sha256-pDVP+U/YaK6gzG6qp5pX/aBYhkb8Ru43AKNJ7goRy+Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com data: blob:; worker-src blob:; manifest-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feynman Studio — Advanced Diagram Editor</title>
 <meta name="description" content="A diagram editor for many-body physics: Green's functions, self-energies, phonon propagators and vertex kernels, labelled in LaTeX and exported to TikZ, SVG, PDF or PNG. One HTML file, runs in the browser.">
@@ -3531,7 +3531,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     // phonon 2: same curl shape family, ~25% fewer curls (pitch 12 px instead of 9 px)
     if(style==='phonon2'){ const ka = (amp||7)/7, kl = (wavelength||26)/26; return phononPathD(P0,C,P1,constOffset,12*kl,5*ka,4.5*ka,mirror); } // wave height / length scale the curls
     if(style==='zigzag') return zigzagPathD(P0,C,P1,amp,wavelength,constOffset, mirror);
-    const table = buildLenTable(P0,C,P1); const effWavelength = fittedWavelength(table.total, wavelength); const N=140; let d='';
+    const table = buildLenTable(P0,C,P1); const effWavelength = fittedWavelength(table.total, wavelength);
+    // 28 points per wave, so that long lines stay smooth
+    const N = Math.min(6000, Math.max(140, Math.round(table.total/effWavelength)*28)) || 140; let d='';
     for(let i=0;i<=N;i++){
       const t=i/N; const pt=evalCurve(P0,C,P1,t); const tan=evalTangent(P0,C,P1,t); const nx=-tan.y, ny=tan.x; let wf=0;
       if (style === 'sine') {
