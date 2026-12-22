@@ -26,6 +26,13 @@
   <img src="docs/hero.png" width="100%" alt="Feynman Studio with the Dyson equation, the GW and Fan–Migdal self-energies, a four-point kernel, a Hartree diagram and the phonon Dyson equation">
 </p>
 
+<h3 align="center">See it in two minutes</h3>
+
+<p align="center">
+  <a href="https://feynman-studio.pages.dev/#video"><img src="docs/video.gif" width="100%" alt="Drawing GW, Fan–Migdal and the Dyson equations in Feynman Studio"></a><br>
+  <sub><i>GW</i>, Fan–Migdal and the Dyson equations, sped up. <a href="https://feynman-studio.pages.dev/#video"><b>Watch the full video, with music ▸</b></a></sub>
+</p>
+
 **Contents:** [Why](#why) · [Start](#start) · [Draw](#draw) · [Library](#library) · [Export](#export) · [Style](#style) · [Projects](#projects) · [AI](#ai) · [Desktop app](#desktop-app) · [Privacy](#privacy) · [Shortcuts](#shortcuts) · [Cite us](#cite-us) · [Papers](#papers) · [Authors](#authors)
 
 ## Why
@@ -43,12 +50,6 @@ Open **[feynman-studio.pages.dev/app](https://feynman-studio.pages.dev/app/)**, 
 3. Press <kbd>⌘</kbd> <kbd>E</kbd> to **export** the figure, <kbd>⌘</kbd> <kbd>S</kbd> to **save** the editable project as a `.json` file.
 
 On Windows and Linux use <kbd>Ctrl</kbd> in place of <kbd>⌘</kbd>. For a finished example, download [showcase.json](https://feynman-studio.pages.dev/showcase.json) and drop it on the canvas. An illustrated guide is inside the app, under **Help**.
-
-**Watch the video**: *GW*, Fan–Migdal and the Dyson equations for electrons and phonons, drawn in two minutes.
-
-<p align="center">
-  <a href="https://feynman-studio.pages.dev/#video"><img src="docs/video.png" width="88%" alt="Play the video: drawing GW, Fan–Migdal and the Dyson equations"></a>
-</p>
 
 ## Draw
 
