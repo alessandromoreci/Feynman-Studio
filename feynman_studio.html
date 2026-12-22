@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-AWBYSnRNMR1jhd99G0OUuYxIF2Qpy9bgbVAgNDprHfg=' 'sha256-vHV9toCiBQbWX2IzScFMDASLqJJv3KmPvNlmh0QiGjM=' 'sha256-1UKjmcpdqsHUVupi4Dma8qcyIMYtEZBodxkUJ8HPxj4=' 'sha256-fuHgkRZxQ8FWSNxntfMFdvO16M58LBspWfn3l+kz7DE=' 'sha256-0riaiCL8O8MfU0jtZoA74CFg/RLBM4Zp3haZ48VluAo=' 'sha256-RTCJX8xYwSqShdYLH65SfcY6Av3gZMM7dzsnipR4HNM=' 'sha256-pDVP+U/YaK6gzG6qp5pX/aBYhkb8Ru43AKNJ7goRy+Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com data: blob:; worker-src blob:; manifest-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-AWBYSnRNMR1jhd99G0OUuYxIF2Qpy9bgbVAgNDprHfg=' 'sha256-vHV9toCiBQbWX2IzScFMDASLqJJv3KmPvNlmh0QiGjM=' 'sha256-1UKjmcpdqsHUVupi4Dma8qcyIMYtEZBodxkUJ8HPxj4=' 'sha256-fuHgkRZxQ8FWSNxntfMFdvO16M58LBspWfn3l+kz7DE=' 'sha256-0riaiCL8O8MfU0jtZoA74CFg/RLBM4Zp3haZ48VluAo=' 'sha256-pJ6H1DFgy/ejJWQ+DO0fTebpWRoo3uS5Stpokfuod+Q=' 'sha256-pDVP+U/YaK6gzG6qp5pX/aBYhkb8Ru43AKNJ7goRy+Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com data: blob:; worker-src blob:; manifest-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feynman Studio — Advanced Diagram Editor</title>
 <meta name="description" content="A diagram editor for many-body physics: Green's functions, self-energies, phonon propagators and vertex kernels, labelled in LaTeX and exported to TikZ, SVG, PDF or PNG. One HTML file, runs in the browser.">
@@ -2264,7 +2264,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <!-- FOOTER -->
 <footer class="app-footer">
   <div class="footer-content">
-    <button type="button" class="version-info" id="versionBtn" title="What's new in this version">v3.2</button>
+    <button type="button" class="version-info" id="versionBtn" title="What's new in this version">v3.2.1</button>
     <span class="author-info">© 2026 <a href="mailto:alessandromoreci27@gmail.com">Alessandro Moreci</a></span>
     <a href="https://www.linkedin.com/in/alessandro-moreci-a35bbb247/" target="_blank" rel="noopener noreferrer" class="github-link">LinkedIn</a>
     <a href="https://github.com/alessandromoreci/Feynman-Studio/tree/main" target="_blank" rel="noopener noreferrer" class="github-link">GitHub</a>
@@ -7635,7 +7635,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 
   // ---------- Version 3.1: "What's new" ----------
-  const APP_VERSION = '3.2';
+  const APP_VERSION = '3.2.1';
   function showWhatsNew(){
     if(document.querySelector('.whatsnew-backdrop')) return;
     const k = s => IS_MAC ? s.replace(/Ctrl\+/g,'⌘').replace(/Shift\+/g,'⇧').replace(/Alt\+/g,'⌥') : s;
@@ -7643,7 +7643,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     bd.innerHTML = `<div class="whatsnew" role="dialog" aria-modal="true" aria-label="What's new">
       <h2>What's new<span class="wn-ver">v${APP_VERSION}</span></h2>
       <div class="wn-sub">Edit many elements at once, a canvas that grows, an overview of all your diagrams, vector PDFs and reliable images up to 4K.</div>
-      <div class="wn-group">New in 3.2</div><ul>
+      <div class="wn-group">New in 3.2.1</div><ul>
+        <li><span><b>Smooth waves</b>: long wavy lines are drawn with as many points as they need, on the canvas and in the PNG, SVG and PDF files. Square waves have straight sides.</span></li>
+      </ul><div class="wn-group">New in 3.2</div><ul>
         <li><span><b>Edit many elements at once</b>: select several lines and switch arrows, reverse them, make them double, change width, style or colour in one step; the same for vertices (shape, size, external, swap the Keldysh branches + ↔ −), blocks and texts.</span></li>
         <li><span><b>Select similar</b>: every element of the same kind (<kbd>${k('Ctrl+Shift+A')}</kbd>), or of the same kind and style — from the selection bar or the right-click menu. In a mixed selection, click “3 lines” to keep only the lines.</span></li>
         <li><span><b>A canvas that grows</b>: it starts as a standard sheet and becomes longer or wider as soon as the drawing (or your scrolling) reaches the border.</span></li>

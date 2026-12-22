@@ -118,7 +118,7 @@ def build_mac_native(html, icon_png, version, dist, tmp):
         "CFBundleDevelopmentRegion": "en", "LSMinimumSystemVersion": min(min_os.values(), key=float),
         "LSMinimumSystemVersionByArchitecture": dict(min_os),
         "LSApplicationCategoryType": "public.app-category.education", "NSHighResolutionCapable": True,
-        "NSPrincipalClass": "NSApplication", "NSHumanReadableCopyright": "Feynman Studio — Alessandro Moreci",
+        "NSPrincipalClass": "NSApplication", "NSHumanReadableCopyright": "Feynman Studio — Alessandro Moreci and Gianluca Stefanucci",
         "CFBundleDocumentTypes": [{
             "CFBundleTypeName": "Feynman Studio Project", "CFBundleTypeRole": "Editor", "LSHandlerRank": "Alternate",
             "LSItemContentTypes": ["public.json"], "CFBundleTypeExtensions": ["json"]}],
