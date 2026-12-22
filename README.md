@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/icon.png" width="112" alt="Feynman Studio logo">
+  <img src="app/icon.png" width="104" alt="Feynman Studio logo">
 </p>
 
 <h1 align="center">Feynman Studio</h1>
@@ -11,342 +11,169 @@
 </p>
 
 <p align="center">
-  <a href="https://feynman-studio.pages.dev"><img src="https://img.shields.io/badge/Open%20in%20the%20browser-0071e3?style=for-the-badge" alt="Open in the browser"></a>
+  <a href="https://feynman-studio.pages.dev/app/"><img src="https://img.shields.io/badge/Open%20the%20app-0071e3?style=for-the-badge" alt="Open the app"></a>
   &nbsp;
-  <a href="#install-it-as-an-app"><img src="https://img.shields.io/badge/Install%20as%20an%20app-1d1d1f?style=for-the-badge" alt="Install as an app"></a>
+  <a href="https://feynman-studio.pages.dev"><img src="https://img.shields.io/badge/Website-1d1d1f?style=for-the-badge" alt="Website"></a>
   &nbsp;
-  <a href="#citing-feynman-studio"><img src="https://img.shields.io/badge/Cite-6e6e73?style=for-the-badge" alt="Cite"></a>
+  <a href="#cite-us"><img src="https://img.shields.io/badge/Cite%20us-6e6e73?style=for-the-badge" alt="Cite us"></a>
 </p>
 
 <p align="center">
-  <a href="https://feynman-studio.pages.dev"><b>feynman-studio.pages.dev</b></a>
+  <sub>Version 3.2 · free, MIT licence · one HTML file · no installation, no account</sub>
 </p>
-
-<p align="center">
-  <sub>Version 3.2 · one HTML file · macOS, Windows and Linux · no account · your diagrams never leave your computer</sub>
-</p>
-
-<br>
 
 <p align="center">
   <img src="docs/hero.png" width="100%" alt="Feynman Studio with the Dyson equation, the GW and Fan–Migdal self-energies, a four-point kernel, a Hartree diagram and the phonon Dyson equation">
 </p>
 
-<br>
+**Contents:** [Why](#why) · [Start](#start) · [Draw](#draw) · [Library](#library) · [Export](#export) · [Style](#style) · [Projects](#projects) · [AI](#ai) · [Desktop app](#desktop-app) · [Privacy](#privacy) · [Shortcuts](#shortcuts) · [Cite us](#cite-us) · [Papers](#papers) · [Authors](#authors)
 
-## Contents
+## Why
 
-- [Draw with AI](#draw-with-ai)
-- [What it is](#what-it-is)
-- [How it works](#how-it-works)
-- [Drawing](#drawing) — vertices, lines, kernels, LaTeX, arrows and icons
-- [Drawing faster](#drawing-faster) — sketch, insert into a line, equations, tidy up
-- [Physics notation](#physics-notation) — Keldysh contour, electron–phonon, physics check
-- [Editing](#editing) — selection bar, diagram style, groups, guides
-- [The Library and your templates](#the-library-and-your-templates)
-- [Export](#export)
-- [Projects, tabs, versions and sharing](#projects-tabs-versions-and-sharing)
-- [Make it yours](#make-it-yours)
-- [Install it as an app](#install-it-as-an-app)
-- [Privacy and security](#privacy-and-security)
-- [Keyboard shortcuts](#keyboard-shortcuts)
-- [Tips](#tips)
-- [Citing Feynman Studio](#citing-feynman-studio)
-- [Feedback](#feedback)
+Drawing Feynman diagrams has always been harder than it should be. One diagram takes patience. The dozens that a paper on many-body theory needs, all in the same style and revised at every draft, can take days.
 
-<br>
+We tried the software that already existed and found it unusable for this kind of work. So we wrote our own: an editor where you draw a diagram by hand, change it in seconds and export it ready for LaTeX.
 
-## Draw with AI
+## Start
 
-Three assistants live at the top right of the window: **Claude**, **Gemini** and **ChatGPT**. Describe the diagram in plain words — *“the GW self-energy, G below and a wavy W arching over it”* — and the assistant draws it on the canvas. Then keep talking: *“make W blue”*, *“add the vertex correction”*, *“turn it into a Dyson equation”*.
+Open **[feynman-studio.pages.dev/app](https://feynman-studio.pages.dev/app/)**, or download [`feynman_studio.html`](feynman_studio.html) and double-click it: it works offline too.
+
+1. **Click** the canvas to place vertices, then **click two vertices** to join them with a line.
+2. **Select** any element to change its style, arrow, colour and label in the bar right above it.
+3. Press <kbd>⌘</kbd> <kbd>E</kbd> to **export** the figure, <kbd>⌘</kbd> <kbd>S</kbd> to **save** the editable project as a `.json` file.
+
+On Windows and Linux use <kbd>Ctrl</kbd> in place of <kbd>⌘</kbd>. For a finished example, download [showcase.json](https://feynman-studio.pages.dev/showcase.json) and drop it on the canvas. An illustrated guide is inside the app, under **Help**.
+
+## Draw
 
 <p align="center">
-  <img src="docs/ai.png" width="100%" alt="Gemini asked to draw the GW self-energy: the diagram is on the canvas, with an Undo next to the reply">
+  <img src="docs/selection.png" width="100%" alt="The W line of the GW self-energy is selected, with its bar right above it">
 </p>
 
-- **It works on your diagram, not on a picture of it.** The assistant reads the canvas, edits real vertices and lines, then looks at the result and corrects itself. What it draws is as editable as what you draw.
-- **One reply, one undo.** If you do not like what it did, *Undo* next to the reply takes it all back.
-- **Choose the model.** Each assistant offers its models, from the fastest to the most capable; every model keeps its own conversation for each diagram.
-- **Formulas in the answers** are typeset, like the labels on the canvas.
-- **It reads pictures.** Attach a photo or a screenshot of a diagram and ask for it to be redrawn.
-- **Right-click an element** and choose *Ask Claude / Gemini / ChatGPT About This…* to talk about the selection.
-- **You bring your own key.** Each assistant needs an API key from its provider (Anthropic, Google or OpenAI); you pay the provider directly for what you use, and the window shows the tokens spent.
+- **Lines**: solid, dashed, dotted, dash-dot, sine, square wave, zig-zag, coil, gluon and phonon, with arrows, double lines for dressed propagators, curves and tadpoles.
+- **Vertices**: 40 shapes, each with up to four LaTeX labels. <kbd>X</kbd> puts a vertex inside a line.
+- **Kernels**: vertex functions, self-energies and two-particle kernels as single blocks with 2, 3 or 4 legs. The attached lines follow when you move or rotate them.
+- **Labels**: LaTeX everywhere, typeset as you type. Double-click a label to edit it.
+- **Electron–phonon**: the phonon propagator as a spring and the coupling *g* as a rhombus, in the notation of Stefanucci and Perfetto.
+- **Keldysh contour**: <kbd>K</kbd> marks the branch of a vertex (−, + or M).
 
-The key is kept in memory only: it is never written to disk and it is gone when you close the app. See [Privacy and security](#privacy-and-security).
+To draw faster:
 
-The assistants are optional: without a key the app works exactly the same, and nothing is sent anywhere.
+- **Sketch** (<kbd>P</kbd>): draw freehand; strokes, loops, waves and curls become clean lines and bubbles.
+- **Insert into a line**: drag a diagram from the Library onto a line, and it splices itself in.
+- **Arrange as equation**: scattered diagrams go on one row, with `=` and `+` between them.
+- **Tidy up**: rows and columns straightened, spacings made equal, arcs made symmetric.
 
-<br>
-
-## What it is
-
-Feynman Studio is made for the diagrams of **condensed-matter and many-body theory**: Green's functions and their Dyson equations, self-energies (Hartree, Fock, *GW*, Fan–Migdal, Debye–Waller), polarizations and screened interactions, phonon propagators, vertex functions and two-particle kernels, in and out of equilibrium.
-
-It is a drawing program that knows what a diagram is. Lines stay attached to their vertices, labels are real LaTeX, and what you export is ready for a paper, a thesis or a slide.
-
-| You are preparing… | What helps |
-|---|---|
-| **A paper** | TikZ code that compiles as it is, figures at the real column width, labels in the font of your document |
-| **A thesis** | one style for every diagram, your own templates, versions to go back to, all diagrams exported at once |
-| **Slides and posters** | ready-made *Slide* and *Poster* styles, PNG up to 4×, transparent background, copy as image |
-| **A talk** | *Present* mode: your tabs as full-screen slides |
-| **Non-equilibrium work** | Keldysh components on lines and Keldysh branches on vertices |
-| **Electron–phonon theory** | the phonon propagator as a spring and the coupling *g* as a rhombus |
-
-<br>
-
-## How it works
-
-1. **Click** on the canvas to place a vertex. **Click two vertices** to join them with a line.
-2. **Click** any element to select it: its main properties appear in a small bar right above it. The rest is behind **…** and **More**.
-3. Press <kbd>L</kbd> for the **Library** of ready-made diagrams, or pick one from the start screen.
-4. Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>E</kbd> to **export**, <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>S</kbd> to **save** the editable project as a `.json` file.
+## Library
 
 <p align="center">
-  <img src="docs/start.png" width="88%" alt="The start screen: three hints, the Library, the quick guide and four diagrams to start from">
+  <img src="docs/library.png" width="100%" alt="The Library open on the Diagrams tab">
 </p>
 
-An illustrated guide is built in (**Help**, in the logo menu), and every action of the app can be found by typing its name in the command palette (<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd>).
+Press <kbd>L</kbd> for twelve ready-made diagrams, without labels, to write in your own notation:
 
-<br>
+- **Self-energies**: Hartree, Fock, *GW*, Fan–Migdal, Fan with rhombus vertices, Ehrenfest, Debye–Waller, phonon self-energy.
+- **Equations and more**: Dyson, phonon Dyson, screened interaction *W*, polarization bubble.
 
-## Drawing
-
-### Vertices
-
-- **40 shapes** in eight families — circles, squares, triangles, diamonds, hexagons, stars and crosses — filled, outlined, concentric or in two colours.
-- **Four LaTeX labels** per vertex (top, bottom, left, right), each one draggable.
-- **External vertices** (<kbd>E</kbd>): transparent points where a line just ends.
-- **Auto-numbering**: 1, 2, 3… or 1, 2, 3̄, 4̄.
-
-### Lines
-
-- **Ten styles**: solid (fermion), dashed, dotted, dash-dot, sine (photon, interaction), square wave, zig-zag, coil, gluon and phonon. Keys <kbd>1</kbd> … <kbd>9</kbd>, <kbd>0</kbd> set the style of the selection or of the next lines.
-- **Arrows** halfway along the line, **double lines** for dressed propagators, a **width** per line.
-- **Curves and loops**: drag the middle of a line to bend it; a line from a vertex to itself is a tadpole.
-- **Waves that fit**: the number of waves adapts to the length; height and length can be set, asymmetric patterns mirrored with <kbd>M</kbd>.
-- **A vertex inside a line**: select it and press <kbd>X</kbd> — a self-energy insertion in two seconds.
-- **Reconnect** a line by dragging one of its ends onto another vertex.
-
-### Kernels
-
-Vertex functions, self-energy blobs and two-particle kernels are **single blocks** with 2, 4 or 6 legs (3 for triangles): box, circle, ellipse or triangle; solid or gradient fill; a pattern inside; a LaTeX label. Every leg has its own style, colour, arrow and length, and the lines attached to a block follow it when you move, rotate or mirror it.
-
-### Text, arrows and icons
-
-- **Every label is LaTeX**, typeset live. Double-click a label to edit it on the canvas; a symbol palette and label presets (*G*, *G*₀, *W*, Σ, Π, *D*…) are one click away.
-- **Free text** anywhere, for equations such as *Σ(1,2) =* next to a diagram.
-- **Curved arrows** with a text along them, to point at a part of a diagram.
-- **36 icons** that *explain* a diagram: scissors where it is cut, included / excluded, self-consistency, quench, laser pulse, exciton, phonons, spectral function…
-
-<br>
-
-## Drawing faster
-
-- **Sketch** (the pencil, or <kbd>P</kbd>): draw freehand and the app cleans it up.
-
-  | You draw | You get |
-  |---|---|
-  | a stroke | a line (an arc if it is bent) |
-  | a closed loop | a bubble on two vertices |
-  | a row of dashes, of dots, or dashes and dots | a dashed, dotted or dash-dot line |
-  | a wave | a sine line |
-  | sharp teeth, or steps | a zig-zag, or a square wave |
-  | curls | a gluon line (a coil or a phonon if that is the style chosen in the toolbar) |
-
-- **Insert into a line**: drag a Fock, bubble, Hartree or Fan–Migdal diagram from the Library onto a straight line. It is turned along the line and spliced into it, arrows in the right direction.
-- **Arrange as equation**: diagrams and texts are put on one row, centred and evenly spaced, with `=` and `+` added between them. Run it again after adding a term.
-- **Tidy up**: rows and columns are straightened, spacings made equal, arcs made symmetric.
-- **Start from a diagram**: the start screen and the Library hold twelve ready-made diagrams, without labels, ready for your notation.
-
-<br>
-
-## Physics notation
-
-- **Keldysh component of a line**: <, >, R, A, M, T, T̄, ⌉, ⌈, written as a superscript of its label (*G* → *G*<sup><</sup>).
-- **Keldysh branch of a vertex**: forward (−), backward (+) or Matsubara (M), shown as a small mark next to the vertex. <kbd>K</kbd> cycles it.
-- **Electron–phonon diagrams** in the notation of Stefanucci and Perfetto: the phonon propagator *D* as a **spring**, the coupling *g* as a **rhombus** whose black half holds the electron vertex, Π as a block.
-- **A physics check** before exporting: overlapping labels, stray elements, LaTeX errors — and **fermion arrows that do not balance at a vertex**.
-
-<br>
-
-## Editing
-
-<p align="center">
-  <img src="docs/selection.png" width="100%" alt="The W line of the GW self-energy is selected: its bar shows colour, style, arrow, label, duplicate and delete, with the rest behind the three dots">
-</p>
-
-- **Selection bar**: right above what you select, with the few properties you change most. **…** shows the rest (transform, lock, copy style, group), **More** opens the full Inspector. Every change is one undo step.
-- **Select** with a click, add with <kbd>Shift</kbd>+click, drag a box on the empty canvas, <kbd>Alt</kbd>+click for a whole connected diagram.
-- **Diagram style**: ready-made looks for a paper, a slide or a poster, the label font, and one colour per kind of line. Save your own; what you draw next takes the same style.
-
-<p align="center">
-  <img src="docs/style.png" width="88%" alt="The Diagram style dialog with the Slide preset selected: sizes, colours per kind of line and the label font">
-</p>
-
-- **Copy and paste style** between elements: how they look, never what they are or where they are.
-- **Groups** (<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>G</kbd>) keep an equation and its diagram together; **Lock** keeps a finished diagram in place.
-- **Smart guides** show alignments and equal spacing while you drag; everything snaps to the grid, or hold <kbd>Alt</kbd> to place freely.
-- **Resize** from the selection frame, **flip and rotate**, **align and distribute**, *Duplicate Mirrored* for symmetric diagrams, layers.
-- **Undo** for every drag and every edit.
-
-<br>
-
-## The Library and your templates
-
-<p align="center">
-  <img src="docs/library.png" width="100%" alt="The Library open on the Diagrams tab: Hartree, Fock, polarization bubble, GW, Fan–Migdal, Debye–Waller, Dyson equation and more">
-</p>
-
-Press <kbd>L</kbd> and search by name. Click a tile to insert it, or drag it where you want it.
-
-- **Diagrams**: Hartree, Fock, polarization bubble, *GW*, Fan–Migdal, Debye–Waller, Dyson equation, phonon Dyson equation, phonon self-energy, Fan with rhombus vertices, Ehrenfest self-energy, screened interaction *W*.
-- **Kernels** of every shape, with the number of legs and the pattern chosen at the top.
-- **Icons**, in two groups: *Explain a diagram* and *Physics*.
-- **My templates**: select part of a diagram and save it. Templates can be exported to a file and shared with colleagues.
-
-<br>
+It also holds kernels, 36 icons that explain a diagram, and **your own templates**, which you can export and share with colleagues.
 
 ## Export
 
 <p align="center">
-  <img src="docs/export.png" width="100%" alt="The Export panel with a live preview and the PNG, PDF, SVG and TikZ buttons">
+  <img src="docs/export.png" width="100%" alt="The Export panel with a live preview">
 </p>
 
 | Format | For |
 |---|---|
-| **TikZ** | LaTeX code that compiles as it is; *Copy for Overleaf* wraps it in a figure, *Copy for Beamer* in a slide |
-| **TikZ-Feynman** | the same diagram written with the `tikz-feynman` package: named vertices and edges such as `fermion`, `photon`, `gluon`, easy to edit by hand |
-| **PDF / SVG** | vector figures, with the labels typeset exactly as in LaTeX |
-| **PNG** | up to 4×, transparent background if you like |
-| **Project (.json)** | the editable diagram, to open again later |
+| **TikZ** | LaTeX code that compiles as it is, also wrapped for Overleaf or Beamer |
+| **TikZ-Feynman** | named vertices and edges such as `fermion` and `photon`, easy to edit by hand |
+| **PDF, SVG** | vector figures |
+| **PNG** | up to 4×, with a transparent background if you like |
+| **Project (.json)** | the editable diagram |
 
-*Figure Width* gives the figure the real size of your document (one or two APS columns, thesis, custom). You can export only the selection, or every tab at once.
+*Figure Width* sets the real size of your document, so labels print at the size you chose. Export the selection, one diagram or every tab at once. A check before exporting finds overlapping labels, LaTeX errors and fermion arrows that do not balance at a vertex.
 
-<br>
-
-## Projects, tabs, versions and sharing
-
-- **Tabs**: several diagrams open at once, each with its own undo. Hover a tab for a preview, press <kbd>O</kbd> to see them all.
-- **Versions**: named snapshots of a diagram to go back to, kept inside the project file.
-- **Find and replace in labels**, in one diagram or in all of them — for when you change notation.
-- **Present**: the tabs become full-screen slides; ← and → move between them.
-- **Animate**: a video of the diagram being drawn piece by piece, for talks.
-- **Share link**: the whole diagram travels inside the link. Nothing is uploaded anywhere.
-- **Recovery**: if the window is closed by accident, the app offers to restore the session.
-
-<br>
-
-## Make it yours
-
-Light and dark themes, twelve accent colours, several canvases and bar styles. **Settings** (<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>,</kbd>) also lets you choose which tools sit in the toolbar, in which order, and the letter of each single-key shortcut.
+## Style
 
 <p align="center">
-  <img src="docs/dark.png" width="49%" alt="The dark theme with a selection">
-  <img src="docs/settings.png" width="49%" alt="The Settings window: Appearance, Toolbar and Shortcuts">
+  <img src="docs/style.png" width="88%" alt="The Diagram style dialog with the Slide preset selected">
 </p>
 
-<br>
+*Diagram style* changes line widths, arrows, vertices, label font and colours of a whole diagram in one step. There are presets for a paper, notes, a slide and a poster, and you can save your own.
 
-## Install it as an app
+The app has light and dark themes. In **Settings** you choose the tools in the toolbar and the letter of each shortcut.
 
-Feynman Studio is a single HTML file, so there are three ways to use it.
+## Projects
 
-### 1 · Online
+- **Tabs**: every diagram of a paper or thesis in one file, each with its own undo.
+- **Versions**: named snapshots to go back to.
+- **Find and replace** in the labels of all diagrams, for when the notation changes.
+- **Present**: the tabs become full-screen slides. **Animate**: a video of the diagram being drawn.
+- **Share link**: the whole diagram travels inside the link, and nothing is uploaded.
 
-Open **[feynman-studio.pages.dev](https://feynman-studio.pages.dev)**. Nothing to download; your diagrams stay in your browser.
+## AI
 
-### 2 · From the file, offline
+<p align="center">
+  <img src="docs/ai.png" width="100%" alt="Gemini asked to draw the GW self-energy: the diagram is on the canvas">
+</p>
 
-Download `feynman_studio.html` and double-click it. It opens in your browser and works without a connection.
+Describe a diagram in words, or attach a photo of a blackboard, and **Claude**, **Gemini** or **ChatGPT** draws it on the canvas as editable vertices and lines. One reply is one undo.
 
-### 3 · As a desktop app, with its own icon and window
+You need your own API key, and you pay the provider directly for what you use. The key stays in memory and is gone when you close the page. Without a key everything else works the same.
 
-`build_app.py` turns the page into an application for the computer it is run on. You need **Python 3** and the files of this repository.
+## Desktop app
+
+`build_app.py` turns the page into an app with its own icon and window. You need Python 3 and the files of this repository:
 
 ```
 python3 build_app.py
 ```
 
-The app appears in the `dist` folder.
+The app appears in the `dist` folder. On a Mac, add `--install` to copy it to Applications.
 
-| System | What you get | What you need |
+<details>
+<summary>Requirements and first launch</summary>
+
+<br>
+
+| System | Result | Needs |
 |---|---|---|
-| **macOS** | `Feynman Studio.app`, a native window (Apple Silicon and Intel). Add `--install` to copy it to Applications and open it. | Apple's Command Line Tools; the script offers to install them if they are missing |
-| **Windows** | `Feynman Studio.exe`, a single file | an internet connection the first time (the script downloads its build tools) |
-| **Linux** | `feynman-studio`, a single file, with an icon and a menu entry | an internet connection the first time |
+| **macOS** | `Feynman Studio.app` | Apple's Command Line Tools (the script offers to install them) |
+| **Windows** | `Feynman Studio.exe` | an internet connection the first time |
+| **Linux** | `feynman-studio` | an internet connection the first time |
 
-An app built on a Mac runs on Macs, one built on Windows runs on Windows: run the script once on each kind of computer you want an app for. Run it again whenever the page changes.
+Each system builds its own app. The macOS build has been tested; the Windows and Linux ones have not been tried yet, and reports are welcome.
 
-> **First launch.** The app is not signed with a paid developer certificate, so the system asks for confirmation the first time: on macOS right-click the app and choose **Open**; on Windows click **More info → Run anyway**.
+The app is not signed, so the system asks for confirmation the first time: on macOS right-click it and choose **Open**; on Windows click **More info → Run anyway**.
 
-> **Status.** The macOS build has been built and launched. The Windows and Linux builds use the same script but have not been tried on those systems yet: reports are welcome.
+</details>
 
-Other options: `--html` packages another page, `--icon` uses another logo, `--engine web` builds on a Mac the same kind of app made for Windows and Linux.
+## Privacy
 
-<br>
+Diagrams stay on your computer. The app connects to the internet only when you write to an assistant, and then only to the provider you chose. API keys are never saved.
 
-## Privacy and security
+A Content-Security-Policy lets the page run only its own scripts. If you edit a script in `feynman_studio.html`, run `python3 csp-update.py` afterwards, or the page will not start.
 
-- **Nothing is uploaded.** Diagrams live in the page and in the files you save. The only network traffic is the one you start by talking to an assistant, and it goes straight from your computer to the provider you chose.
-- **API keys stay in memory.** They are never written to disk, to the browser storage or to project files, and they are erased when the window closes. A key of one provider is refused by the others.
-- **The page runs only its own code.** A Content-Security-Policy lists the fingerprint of every script in the file and allows connections to three addresses only: `api.anthropic.com`, `generativelanguage.googleapis.com` and `api.openai.com`.
-- **Files from others are cleaned on the way in.** Project files, share links and saved sessions pass through the same checks before anything is drawn.
-
-If you change a script inside `feynman_studio.html`, run `python3 csp-update.py` afterwards: it recomputes the fingerprints. Without it the browser refuses the changed script and the page stays empty.
-
-<br>
-
-## Keyboard shortcuts
+## Shortcuts
 
 | Key | Action |
 |---|---|
-| <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> | command palette: search any action |
-| <kbd>1</kbd> … <kbd>9</kbd>, <kbd>0</kbd> | line style, of the selection or of the next lines |
-| <kbd>L</kbd> · <kbd>P</kbd> · <kbd>F</kbd> | Library · Sketch · focus mode |
-| <kbd>X</kbd> · <kbd>R</kbd> · <kbd>E</kbd> · <kbd>M</kbd> | vertex on a line · rotate · external vertex · mirror a pattern |
-| <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>J</kbd> | show or hide the assistant |
-| <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>E</kbd> · <kbd>S</kbd> · <kbd>O</kbd> | export · save project · open project |
-| <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>,</kbd> | Settings |
+| <kbd>⌘</kbd> <kbd>K</kbd> | search any action |
+| <kbd>1</kbd> … <kbd>0</kbd> | line style |
+| <kbd>L</kbd> · <kbd>P</kbd> · <kbd>O</kbd> · <kbd>F</kbd> | Library · Sketch · all diagrams · focus mode |
+| <kbd>X</kbd> · <kbd>E</kbd> · <kbd>R</kbd> · <kbd>M</kbd> | vertex on a line · external vertex · rotate · mirror a pattern |
+| <kbd>⌘</kbd> <kbd>E</kbd> · <kbd>⌘</kbd> <kbd>S</kbd> · <kbd>⌘</kbd> <kbd>O</kbd> | export · save · open |
+| <kbd>⌘</kbd> <kbd>J</kbd> · <kbd>⌘</kbd> <kbd>,</kbd> | assistant · Settings |
 
-The full list is behind the keyboard button of the zoom bar. Single-letter shortcuts can be changed in Settings.
+The full list is in the app, under the keyboard button at the bottom right.
 
-<br>
+## Cite us
 
-## Tips
-
-- **Same look everywhere in a thesis**: apply one *Diagram style* to every diagram, save your recurring diagrams as templates, and export them all at once.
-- **Labels at the right size in the paper**: set the *Figure Width* first, then fill the dashed box on the canvas.
-- **An equation and its diagram that move together**: select both and press <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>G</kbd>.
-- **Before trying something new**: save a version or duplicate the tab.
-- **From a blackboard photo to a clean figure**: attach the photo to an assistant and ask for the diagram to be redrawn, then fix the details by hand.
-- **Only one diagram of a busy canvas**: select it and turn on *Selection Only* in Export.
-
-<br>
-
-## Files in this repository
-
-| File | What it is |
-|---|---|
-| `feynman_studio.html` | the app: one file, with the AI assistants |
-| `index.html` | a small page that forwards old links to `feynman_studio.html` |
-| `build_app.py` | builds the desktop app |
-| `app/` | what the build needs: the logo (`icon.png`) and the native macOS window (`main.swift`) |
-| `csp-update.py` | recomputes the script fingerprints of `feynman_studio.html` after an edit |
-| `docs/` | the pictures of this page |
-| `LICENSE` | MIT licence |
-
-Labels are typeset with [KaTeX](https://katex.org) on the canvas and with [MathJax](https://www.mathjax.org) in the exported figures; PDFs are written with [jsPDF](https://github.com/parallax/jsPDF). All three are inside the file: nothing is loaded from the internet.
-
-<br>
-
-## Citing Feynman Studio
-
-If the app helped with the figures of a paper or a thesis, a mention is appreciated, for instance in BibTeX:
+If Feynman Studio drew the figures of your paper or thesis, please cite it:
 
 ```bibtex
 @misc{FeynmanStudio,
-  author       = {Moreci, Alessandro},
+  author       = {Moreci, Alessandro and Stefanucci, Gianluca},
   title        = {{Feynman Studio}: an editor for many-body {F}eynman diagrams},
   year         = {2026},
   version      = {3.2},
@@ -355,23 +182,24 @@ If the app helped with the figures of a paper or a thesis, a mention is apprecia
 }
 ```
 
-or in words: *Diagrams drawn with Feynman Studio (A. Moreci, 2026), feynman-studio.pages.dev.*
+## Papers
 
-<br>
+Papers made with Feynman Studio:
 
-## Feedback
+- A. Moreci, E. Perfetto, G. Stefanucci, *Ab Initio Many Body Perturbation Theory of Electrons and Phonons with Cubic Anharmonicity*, preprint, [arXiv:2612.16327](https://arxiv.org/abs/2612.16327) (2026)
 
-Found a bug or have an idea? [Open an issue](https://github.com/alessandromoreci/Feynman-Studio/issues) and, if you can, attach the `.json` project that shows it. Diagrams for the Library are welcome too.
+Have you used it in a paper of yours? [Write to us](mailto:moreci@roma2.infn.it) and we will add it here.
 
-<br>
+## Authors
+
+**Alessandro Moreci**, PhD Student, University of Rome Tor Vergata<br>
+[Email](mailto:moreci@roma2.infn.it) · [Google Scholar](https://scholar.google.com/citations?user=EmSuiQoAAAAJ) · [LinkedIn](https://www.linkedin.com/in/alessandro-moreci-a35bbb247/)
+
+**Gianluca Stefanucci**, Associate Professor, University of Rome Tor Vergata<br>
+[Email](mailto:gianluca.stefanucci@roma2.infn.it) · [Website](https://sites.google.com/view/gianlucastefanucci/) · [Google Scholar](https://scholar.google.com/citations?user=0yXi2uoAAAAJ) · [LinkedIn](https://www.linkedin.com/in/gianluca-stefanucci-35b8b0194/) · [ResearchGate](https://www.researchgate.net/profile/Gianluca-Stefanucci)
+
+Found a bug or have an idea? [Open an issue](https://github.com/alessandromoreci/Feynman-Studio/issues) and, if you can, attach the `.json` project that shows it.
 
 ## License
 
-MIT © Alessandro Moreci. See [`LICENSE`](LICENSE).
-
-<br>
-
-<p align="center">
-  Made by <a href="https://github.com/alessandromoreci"><b>Alessandro Moreci</b></a>, PhD student in theoretical condensed-matter physics at the University of Rome Tor Vergata<br>
-  <a href="https://www.linkedin.com/in/alessandro-moreci-a35bbb247/">LinkedIn</a> · <a href="mailto:alessandromoreci27@gmail.com">Email</a>
-</p>
+[MIT](LICENSE) © 2026 Alessandro Moreci and Gianluca Stefanucci. Feynman Studio includes [KaTeX](https://katex.org), [MathJax](https://www.mathjax.org) and [jsPDF](https://github.com/parallax/jsPDF).
