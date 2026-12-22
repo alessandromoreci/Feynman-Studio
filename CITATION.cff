@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If Feynman Studio drew the figures of your paper or thesis, please cite it."
+type: software
+title: "Feynman Studio: an editor for many-body Feynman diagrams"
+version: "3.2"
+abstract: "A diagram editor for many-body physics. It draws Green's functions, self-energies, phonon propagators and vertex kernels, labels them in LaTeX, and exports them to TikZ, SVG, PDF or PNG."
+authors:
+  - family-names: Moreci
+    given-names: Alessandro
+    affiliation: "University of Rome Tor Vergata"
+  - family-names: Stefanucci
+    given-names: Gianluca
+    affiliation: "University of Rome Tor Vergata"
+license: MIT
+url: "https://feynman-studio.pages.dev"
+repository-code: "https://github.com/alessandromoreci/Feynman-Studio"
+keywords:
+  - Feynman diagrams
+  - many-body theory
+  - Green's functions
+  - TikZ
+  - LaTeX

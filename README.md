@@ -32,7 +32,7 @@
 
 Drawing Feynman diagrams has always been harder than it should be. One diagram takes patience. The dozens that a paper on many-body theory needs, all in the same style and revised at every draft, can take days.
 
-We tried the software that already existed and found it unusable for this kind of work. So we wrote our own: an editor where you draw a diagram by hand, change it in seconds and export it ready for LaTeX.
+We tried the existing software, but none of it worked for us at this scale. So we wrote our own: an editor where you draw a diagram by hand, change it in seconds and export it ready for LaTeX.
 
 ## Start
 
