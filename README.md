@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <sub>Version 3.2.1 · free, MIT licence · one HTML file · no installation, no account</sub>
+  <sub>Version 3.2.2 · free, MIT licence · one HTML file · no installation, no account</sub>
 </p>
 
 <p align="center">
@@ -59,7 +59,7 @@ On Windows and Linux use <kbd>Ctrl</kbd> in place of <kbd>⌘</kbd>. For a finis
 
 - **Lines**: solid, dashed, dotted, dash-dot, sine, square wave, zig-zag, coil, gluon and phonon, with arrows, double lines for dressed propagators, curves and tadpoles.
 - **Vertices**: 40 shapes, each with up to four LaTeX labels. <kbd>X</kbd> puts a vertex inside a line.
-- **Kernels**: vertex functions, self-energies and two-particle kernels as single blocks with 2, 3 or 4 legs. The attached lines follow when you move or rotate them.
+- **Kernels**: vertex functions, self-energies and two-particle kernels as single blocks with 2, 3, 4 or 6 legs. The attached lines follow when you move or rotate them.
 - **Labels**: LaTeX everywhere, typeset as you type. Double-click a label to edit it.
 - **Electron–phonon**: the phonon propagator as a spring and the coupling *g* as a rhombus, in the notation of Stefanucci and Perfetto.
 - **Keldysh contour**: <kbd>K</kbd> marks the branch of a vertex (−, + or M).
@@ -157,7 +157,7 @@ The app is not signed, so the system asks for confirmation the first time: on ma
 
 ## Privacy
 
-Diagrams stay on your computer. The app connects to the internet only when you write to an assistant, and then only to the provider you chose. API keys are never saved.
+Diagrams stay on your computer. The app connects to the internet only when you connect or write to an assistant, and then only to the provider you chose. API keys are never saved.
 
 A Content-Security-Policy lets the page run only its own scripts. If you edit a script in `feynman_studio.html`, run `python3 csp-update.py` afterwards, or the page will not start.
 
@@ -176,15 +176,15 @@ The full list is in the app, under the keyboard button at the bottom right.
 
 ## Cite us
 
-If Feynman Studio drew the figures of your paper or thesis, please cite it. The DOI of version 3.2.1 is [10.5281/zenodo.25545480](https://doi.org/10.5281/zenodo.25545480).
+If Feynman Studio drew the figures of your paper or thesis, please cite it. The DOI of Feynman Studio is [10.5281/zenodo.25544925](https://doi.org/10.5281/zenodo.25544925).
 
 ```bibtex
 @misc{FeynmanStudio,
   author       = {Moreci, Alessandro and Stefanucci, Gianluca},
   title        = {{Feynman Studio}: an editor for many-body {F}eynman diagrams},
   year         = {2026},
-  version      = {3.2.1},
-  doi          = {10.5281/zenodo.25545480},
+  version      = {3.2.2},
+  doi          = {10.5281/zenodo.25544925},
   howpublished = {\url{https://feynman-studio.pages.dev}},
   note         = {Source: \url{https://github.com/alessandromoreci/Feynman-Studio}}
 }
