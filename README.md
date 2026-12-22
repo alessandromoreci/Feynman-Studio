@@ -176,7 +176,7 @@ The full list is in the app, under the keyboard button at the bottom right.
 
 ## Cite us
 
-If Feynman Studio drew the figures of your paper or thesis, please cite it. The DOI of Feynman Studio is [10.5281/zenodo.25544925](https://doi.org/10.5281/zenodo.25544925).
+If Feynman Studio drew the figures of your paper or thesis, please cite it. The DOI of version 3.2.2 is [10.5281/zenodo.25547130](https://doi.org/10.5281/zenodo.25547130).
 
 ```bibtex
 @misc{FeynmanStudio,
@@ -184,7 +184,7 @@ If Feynman Studio drew the figures of your paper or thesis, please cite it. The 
   title        = {{Feynman Studio}: an editor for many-body {F}eynman diagrams},
   year         = {2026},
   version      = {3.2.2},
-  doi          = {10.5281/zenodo.25544925},
+  doi          = {10.5281/zenodo.25547130},
   howpublished = {\url{https://feynman-studio.pages.dev}},
   note         = {Source: \url{https://github.com/alessandromoreci/Feynman-Studio}}
 }
