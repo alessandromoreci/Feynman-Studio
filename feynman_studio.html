@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-AWBYSnRNMR1jhd99G0OUuYxIF2Qpy9bgbVAgNDprHfg=' 'sha256-vHV9toCiBQbWX2IzScFMDASLqJJv3KmPvNlmh0QiGjM=' 'sha256-1UKjmcpdqsHUVupi4Dma8qcyIMYtEZBodxkUJ8HPxj4=' 'sha256-fuHgkRZxQ8FWSNxntfMFdvO16M58LBspWfn3l+kz7DE=' 'sha256-0riaiCL8O8MfU0jtZoA74CFg/RLBM4Zp3haZ48VluAo=' 'sha256-oLXSRUq2d800oHp+OFcQ1GIQy+PDlDDyun61aUD/Q+8=' 'sha256-pDVP+U/YaK6gzG6qp5pX/aBYhkb8Ru43AKNJ7goRy+Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com data: blob:; worker-src blob:; manifest-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ISyluw+iE3gkxWPdg/Z1Ftser5YtTgVV/ThOPRqWK4=' 'sha256-AWBYSnRNMR1jhd99G0OUuYxIF2Qpy9bgbVAgNDprHfg=' 'sha256-vHV9toCiBQbWX2IzScFMDASLqJJv3KmPvNlmh0QiGjM=' 'sha256-1UKjmcpdqsHUVupi4Dma8qcyIMYtEZBodxkUJ8HPxj4=' 'sha256-fuHgkRZxQ8FWSNxntfMFdvO16M58LBspWfn3l+kz7DE=' 'sha256-0riaiCL8O8MfU0jtZoA74CFg/RLBM4Zp3haZ48VluAo=' 'sha256-An9Oc38XLPpZiTIbfBGrcNJpXt1r6d0L4Q1NsBREBJc=' 'sha256-pDVP+U/YaK6gzG6qp5pX/aBYhkb8Ru43AKNJ7goRy+Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src data: blob:; connect-src https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com data: blob:; worker-src blob:; manifest-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feynman Studio — Advanced Diagram Editor</title>
 <meta name="description" content="A diagram editor for many-body physics: Green's functions, self-energies, phonon propagators and vertex kernels, labelled in LaTeX and exported to TikZ, SVG, PDF or PNG. One HTML file, runs in the browser.">
@@ -2266,7 +2266,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <!-- FOOTER -->
 <footer class="app-footer">
   <div class="footer-content">
-    <button type="button" class="version-info" id="versionBtn" title="What's new in this version">v3.2.2</button>
+    <button type="button" class="version-info" id="versionBtn" title="What's new in this version">v1.0.0</button>
     <span class="author-info">© 2026 <a href="mailto:alessandromoreci27@gmail.com">Alessandro Moreci</a></span>
     <a href="https://www.linkedin.com/in/alessandro-moreci-a35bbb247/" target="_blank" rel="noopener noreferrer" class="github-link">LinkedIn</a>
     <a href="https://github.com/alessandromoreci/Feynman-Studio/tree/main" target="_blank" rel="noopener noreferrer" class="github-link">GitHub</a>
@@ -4000,9 +4000,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       bodyG.innerHTML = kernelBodyMarkup(ku, body, isSel ? SELC : (ku.borderColor || ku.lineColor || '#1d1d1f'), 'kb-' + ku.id);
       g.appendChild(bodyG);
 
-      if(ku.label && ku.label.trim() !== ''){
-        g.appendChild(makeLatexLabel(ku.cx, ku.cy, ku.label, ku.labelSize||22, 'center', 'middle', ku.labelColor||'#1d1d1f', false, null, 0, 'ku-'+ku.id+'-body'));
-      }
+      // the label in the middle turns with the block; like those of the vertices it stays outside the rotated group (see below)
+      const bodyLabel = ku.label && ku.label.trim() !== '' ? makeLatexLabel(ku.cx, ku.cy, ku.label, ku.labelSize||22, 'center', 'middle', ku.labelColor||'#1d1d1f', false, null, ku.angle||0, 'ku-'+ku.id+'-body') : null;
 
       // External vertices (purely decorative: an indivisible part of the block),
       // with configurable shape AND size (or no shape at all), plus an optional LaTeX label each.
@@ -4020,7 +4019,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       // inherit the rotation (a known issue, not in our code). To make
       // sure the label ALWAYS follows the block when you rotate it, we compute
       // the already-rotated position ourselves and place it outside the group.
-      const kernelLabelEls = [];
+      const kernelLabelEls = bodyLabel ? [bodyLabel] : [];
       legs.forEach(({tag,outer})=>{
         const ltxt = vLabels[tag]; if(!ltxt || ltxt.trim()==='') return;
         // The label always stays free to rotate 360° around the vertex: the default
@@ -7779,15 +7778,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 
   // ---------- Version 3.1: "What's new" ----------
-  const APP_VERSION = '3.2.2';
+  const APP_VERSION = '1.0.0';
   function showWhatsNew(){
     if(document.querySelector('.whatsnew-backdrop')) return;
     const k = s => IS_MAC ? s.replace(/Ctrl\+/g,'⌘').replace(/Shift\+/g,'⇧').replace(/Alt\+/g,'⌥') : s;
     const bd = document.createElement('div'); bd.className = 'whatsnew-backdrop';
     bd.innerHTML = `<div class="whatsnew" role="dialog" aria-modal="true" aria-label="What's new">
       <h2>What's new<span class="wn-ver">v${APP_VERSION}</span></h2>
-      <div class="wn-sub">Edit many elements at once, a canvas that grows, an overview of all your diagrams, vector PDFs and reliable images up to 4K.</div>
-      <div class="wn-group">New in 3.2.2</div><ul>
+      <div class="wn-sub">The first official release. Everything from the versions that came before it is here, checked and corrected.</div>
+      <div class="wn-group">New in 1.0.0</div><ul>
+        <li><span><b>Rotated blocks</b>: the label turns with the block also in Safari and in the Mac app, as in the exported files.</span></li>
+        <li><span><b>Small screens</b>: toolbars and messages fit phones and narrow windows.</span></li>
         <li><span><b>Save project</b>: one file now holds every open diagram, with its name and versions. Until now only the diagram on screen was saved.</span></li>
         <li><span><b>Keldysh components</b>: G<sup>&lt;</sup> and G<sup>&gt;</sup> are no longer lost when a project is opened again. Files already saved still contain them: open them with this version.</span></li>
         <li><span><b>Closed by mistake</b>: closing a tab with a drawing offers <b>Undo</b>.</span></li>
@@ -7800,9 +7801,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>Clicks on the canvas</b>: hidden handles and the hidden start card no longer catch clicks; a click on the label of a line selects the line instead of adding a vertex.</span></li>
         <li><span><b>Undo</b>: a label left open while you change tab no longer brings one diagram into another.</span></li>
         <li><span><b>Dragging</b>: loops and curves keep their shape when their vertices move, guides catch elements off the grid, <b>Shift + drag</b> adds a box to the selection. <kbd>${k('Ctrl+X')}</kbd> cuts.</span></li>
-      </ul><div class="wn-group">New in 3.2.1</div><ul>
+      </ul><div class="wn-group">Before 1.0 · 3.2.1</div><ul>
         <li><span><b>Smooth waves</b>: long wavy lines are drawn with as many points as they need, on the canvas and in the PNG, SVG and PDF files. Square waves have straight sides.</span></li>
-      </ul><div class="wn-group">New in 3.2</div><ul>
+      </ul><div class="wn-group">Before 1.0 · 3.2</div><ul>
         <li><span><b>Edit many elements at once</b>: select several lines and switch arrows, reverse them, make them double, change width, style or colour in one step; the same for vertices (shape, size, external, swap the Keldysh branches + ↔ −), blocks and texts.</span></li>
         <li><span><b>Select similar</b>: every element of the same kind (<kbd>${k('Ctrl+Shift+A')}</kbd>), or of the same kind and style — from the selection bar or the right-click menu. In a mixed selection, click “3 lines” to keep only the lines.</span></li>
         <li><span><b>A canvas that grows</b>: it starts as a standard sheet and becomes longer or wider as soon as the drawing (or your scrolling) reaches the border.</span></li>
@@ -7823,7 +7824,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>TikZ</b>: the vertices of kernel blocks keep their shape (rhombi, squares, stars…).</span></li>
         <li><span><b>Fixes</b>: copying or duplicating a single line works; quick clicks on zoom + / − all count; double-clicking a label no longer drops a vertex; shortcuts work right after closing the Library; the view stays centred when panels open or the window changes size; on iPad a tap near a vertex picks it.</span></li>
       </ul>
-      <div class="wn-group">New in 3.1</div><ul>
+      <div class="wn-group">Before 1.0 · 3.1</div><ul>
         <li><span><b>Fluid on big canvases</b>: only what changes is redrawn, so dragging a diagram stays smooth with dozens of diagrams open. In Safari the dragged elements move together with their frame.</span></li>
         <li><span><b>Shift + click</b> adds an element to the selection (or takes it out) — e.g. two blocks to rotate together; <b>Shift + drag</b> on the empty canvas adds a whole box of elements.</span></li>
         <li><span><b>A vertex inside a line</b>: the new button of the line bar (or <kbd>X</kbd>) cuts the line in two at its middle, with a vertex you can drag anywhere.</span></li>
@@ -7833,7 +7834,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>A steady window</b>: the top bar never scrolls away; pinch and <kbd>${IS_MAC ? '⌘' : 'Ctrl'}</kbd> + wheel anywhere zoom the canvas, never the page; <kbd>${k('Ctrl+=')}</kbd> / <kbd>${k('Ctrl+-')}</kbd> / <kbd>${k('Ctrl+0')}</kbd> zoom in, out, 100 %. The bottom bar can be hidden (logo menu).</span></li>
         <li><span><b>Calmer edge scrolling</b> while dragging or selecting near the border, and a click on the empty canvas always just deselects.</span></li>
       </ul>
-      <div class="wn-group">New in 3.0</div><ul>
+      <div class="wn-group">Before 1.0 · 3.0</div><ul>
         <li><span><b>Install it as an app</b>: from the website, your browser can install Feynman Studio (an icon in the Dock or on the iPad home screen, its own window). After the first visit it works offline too, LaTeX exports included.</span></li>
         <li><span><b>Groups</b>: <kbd>${k('Ctrl+G')}</kbd> joins the selection (e.g. “Σ(1,2) =” and its diagram) — a press on any member selects and moves all of it; double-click to edit one member; <kbd>${k('Ctrl+Shift+G')}</kbd> ungroups.</span></li>
         <li><span><b>Lock</b>: <kbd>${k('Ctrl+Shift+L')}</kbd> (or the padlock of the selection bar) keeps elements in place — they cannot be moved, rotated, resized or deleted until unlocked.</span></li>
@@ -7844,7 +7845,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>Present</b>: the tabs become full-screen slides (← →, Esc). <b>Check diagram</b> now also flags fermion arrows that do not balance at a vertex.</span></li>
         <li><span><b>iPad and touch</b>: tap to place and join, drag with one finger, pinch to zoom, two fingers to pan, long press for quick actions. Narrow windows and keyboard navigation work better, and every icon button has a spoken name for VoiceOver.</span></li>
       </ul>
-      <div class="wn-group">New in 2.9</div><ul>
+      <div class="wn-group">Before 1.0 · 2.9</div><ul>
         <li><span><b>Copy &amp; paste style</b>: <kbd>${k('Ctrl+Alt+C')}</kbd> on an element, <kbd>${k('Ctrl+Alt+V')}</kbd> on others (or the brush in the selection bar) — colours, line style, double line, arrows, waves, shapes, fills and borders, never positions, connections or labels. A line style also goes onto the legs of blocks.</span></li>
         <li><span><b>Export only the selection</b>: the new <i>Selection Only</i> switch in Export (or the export button of a multiple selection) — PNG, PDF, SVG, TikZ and the preview; lines bring the vertices they join.</span></li>
         <li><span><b>Alignment guides for texts and blocks</b>: labels and blocks you drag snap into line with vertices, blocks and other texts, and to equal spacing, with the amber guides.</span></li>
@@ -7852,17 +7853,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>Customize, pinned and moved</b>: the pin keeps it open while you select other elements; drag it by its title to put it anywhere — it stays there until you close it.</span></li>
         <li><span><b>Polish</b>: the selection bar glides to the next selection; your templates can be renamed and deleted right in the Library (<i>My templates</i>); the ready-made diagrams come without labels or numbers, ready for your notation; with “reduce motion” on, the new animations stay still.</span></li>
       </ul>
-      <div class="wn-group">New in 2.8.1</div><ul>
+      <div class="wn-group">Before 1.0 · 2.8.1</div><ul>
         <li><span><b>Nothing covers what you are editing</b>: the selection bar, the Customize panel and every menu opened from them keep clear of the whole diagram you are working on (everything joined to the selection), stay inside the canvas and prefer empty space.</span></li>
         <li><span><b>Vertex shapes with previews</b>: the shape button of the selection bar (and the shape of block vertices in Customize) opens a grid of all the shapes, with the name of the one under the pointer.</span></li>
       </ul>
-      <div class="wn-group">New in 2.8</div><ul>
+      <div class="wn-group">Before 1.0 · 2.8</div><ul>
         <li><span><b>Customize</b>: the sliders button in the selection bar opens a small panel with the finer settings of what is selected — double-line distance, arrow size and direction, wave height and length (also in TikZ), label size and side for lines; leg arrows, border, gradient, pattern density, vertices and labels for blocks; label size and colours for vertices; background for texts; arrow and text of curved arrows. Every change is one undo step.</span></li>
         <li><span><b>Three new bar styles</b>: <i>Translucent</i> (the canvas runs under clear glass bars), <i>Tinted</i> (glass with the accent colour) and <i>Floating</i> (bars detached from the edges). Appearance → Top and bottom bars.</span></li>
         <li><span><b>Library</b>: every tab has the same size and its tiles fill it, without gaps — diagrams in two full rows, kernels at full height, icons in two blocks of 6 × 3. New icons: open question, note. The Keldysh contour is no longer in the Library.</span></li>
         <li><span>Double lines are a little closer by default (distance 3 instead of 4); lines already drawn keep theirs.</span></li>
       </ul>
-      <div class="wn-group">New in 2.7</div><ul>
+      <div class="wn-group">Before 1.0 · 2.7</div><ul>
         <li><span><b>Kernel patterns for every shape</b>: box, circle, ellipse and triangles with no pattern, grid, horizontal or vertical lines — pick the pattern next to the number of legs (Library → Kernels, or the Blocks tab), or change it later from the selection bar.</span></li>
         <li><span><b>One phonon line</b>: the propagator <i>D</i> is a single style, <i>Phonon</i> (key <kbd>0</kbd>); the older tight-curl lines of saved files become it.</span></li>
         <li><span><b>Electron–phonon diagrams</b> made of fewer pieces: the rhombus <i>g</i> is itself the vertex where the electron and phonon lines meet, nothing sits on top of anything else.</span></li>
@@ -7870,7 +7871,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>Appearance</b> laid out like the canvas menu: Interface, Accent colour, Bars, Behaviour.</span></li>
         <li><span><b>Help</b>: a new first page, <i>The Studio at a glance</i>, and every page updated.</span></li>
       </ul>
-      <div class="wn-group">New in 2.6</div><ul>
+      <div class="wn-group">Before 1.0 · 2.6</div><ul>
         <li><span><b>Electron–phonon diagrams</b> in the library, in the notation of Stefanucci–Perfetto (phonon propagator as a spring, coupling <i>g</i> as a rhombus whose black half holds the electron vertex): phonon Dyson equation <i>D = D₀ + D₀ΠD</i>, lowest-order phonon self-energy Π, Fan self-energy with <i>g</i> vertices, Ehrenfest self-energy, screened interaction <i>W = v + vPW</i>.</span></li>
         <li><span><b>Export</b> has its own icon at the top right, next to the light / dark switch, and its own panel (or <kbd>${k('Ctrl+E')}</kbd>): PNG, PDF, SVG, TikZ, figure width, project file and share link. The Inspector is only for editing.</span></li>
         <li><span><b>TikZ for every vertex shape</b>: squares, triangles, diamonds, hexagons, stars and their two-colour versions now come out exactly as on the canvas (before, several became plain dots).</span></li>
@@ -7879,7 +7880,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>More in the selection bar</b>: rotation of vertices, fill of kernel blocks, highlighted background of texts; ready-made values for every rotation and for the pattern density.</span></li>
         <li><span>Line styles and menu entries start with a capital letter; the logo menu has more room.</span></li>
       </ul>
-      <div class="wn-group">New in 2.5</div><ul>
+      <div class="wn-group">Before 1.0 · 2.5</div><ul>
         <li><span><b>Click the logo</b> (top left): canvas, grid spacing, snap to grid, minimap, and the links: Help, shortcuts, GitHub, report an issue, LinkedIn, contact. The links stay in the bottom bar too.</span></li>
         <li><span><b>Sixteen canvases</b>, light and dark: new Crosses, Ruled, Engineering, Night crosses, Graphite and Black.</span></li>
         <li><span><b>Ready-made sizes</b>: the small ▾ next to every size field (vertices, texts, labels, arrows, line distance, widths, leg length, body size, in the bar and in the Inspector) opens a grid of values; one click applies it and one undo takes it back. Leg lengths and body sizes now go in quarter-grid steps; the values marked with a dot keep the leg ends on grid points.</span></li>
@@ -7887,25 +7888,25 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         <li><span><b>A click that only closes</b>: after a menu, a popover, the selection bar or <kbd>Esc</kbd> on a selection, the first click on the empty canvas just closes and deselects, it no longer drops a vertex. After choosing a tool (vertex shape, line style, text) a click places as before.</span></li>
         <li><span><b>Fixes</b>: dragging a block (or anything else) no longer leaves a copy behind at the old place; the diagram tabs live only in the top bar (with their preview on hover); the Keldysh component is no longer in the selection bar (write it in the label, or use the Inspector).</span></li>
       </ul>
-      <div class="wn-group">New in 2.4</div><ul>
+      <div class="wn-group">Before 1.0 · 2.4</div><ul>
         <li><span><b>Selection bar</b>: the most used properties sit right above what you select: colour, shape and size of a vertex; style, arrow, double line, label and Keldysh component of a line; legs, body and colours of a block; text, size, colour and angle of labels and icons; style of arrows. Each change is one undo step.</span></li>
         <li><span><b>All the other properties</b> with the <b>More</b> button at the end of the bar or the <kbd>I</kbd> key: the full Inspector opens and stays open for the next selections until you close it. To have it open on every selection: Appearance → <i>Open the full Inspector on every selection</i>.</span></li>
         <li><span><b>Ten canvases</b>: dots, grid, graph paper, paper, plain, and the dark ones night, night grid, slate, blueprint, chalkboard. On a dark canvas black lines and labels turn light and white fills take the background colour, so everything stays readable; exports always stay black on white.</span></li>
         <li><span><b>Less repetition</b>: icons and kernels live only in the Library drawer, the GitHub and profile links only in the bottom bar. Grid spacing can be set from Appearance.</span></li>
       </ul>
-      <div class="wn-group">New in 2.3</div><ul>
+      <div class="wn-group">Before 1.0 · 2.3</div><ul>
         <li><span><b>Studio interface</b>: the canvas fills the window; the Inspector floats on the right; the selection's own tools sit right above it.</span></li>
         <li><span><b>Library drawer</b>: press <kbd>L</kbd> or the Library tab at the bottom: diagrams, kernels, icons and your templates. Click to insert, or drag one exactly where you want it; the drawer closes by itself.</span></li>
         <li><span><b>Appearance</b> (the coloured dot at the top right): light or dark, accent colour, canvas (dots, grid, plain, paper, night), style of the top and bottom bars (glass, classic, dark) and what they show, amount of glass.</span></li>
         <li><span><b>Export</b> button in the top bar opens the export options directly.</span></li>
       </ul>
-      <div class="wn-group">New in 2.2</div><ul>
+      <div class="wn-group">Before 1.0 · 2.2</div><ul>
         <li><span><b>Resize from the selection frame</b>: select anything, one icon or a whole diagram, and drag a corner to scale it proportionally (sizes, labels and arrows too; <kbd>${IS_MAC?'⌥':'Alt'}</kbd> = positions only). Side handles stretch a multi-selection in one direction; <kbd>Shift</kbd> scales around the centre.</span></li>
         <li><span><b>Smooth motion</b>: moving icons, texts, blocks or whole selections only shifts what is already drawn, so it stays fluid even on large diagrams. Elements glide from one grid point to the next, lift slightly while dragged and settle when dropped.</span></li>
         <li><span><b>Pan inertia</b>: a quick flick with <kbd>Space</kbd>+drag or the hand tool keeps the view gliding. Dragging towards the edge of the canvas scrolls it, and the selection box lights up the elements it is catching. Switch it off in ⚙ → <i>Smooth motion</i>.</span></li>
         <li><span><b>Physics icons</b>: honeycomb lattice, K / K′ valleys, exciton, circular polarization, photoemission, optical cavity, lattice vibrations, coherent phonons, atom, conserving approximation, memory, detailed balance, spectral function, lifetime, collision integral, resummation, ab initio.</span></li>
       </ul>
-      <div class="wn-group">New in 2.1</div><ul>
+      <div class="wn-group">Before 1.0 · 2.1</div><ul>
         <li><span><b>Icons</b>: scissors to show where a diagram is cut (one- or two-particle reducible), check / cross, caution, zoom into a block, self-consistency, static (snowflake), quench, laser pulse, time evolution, temperature, counterterm, probe, key idea, arrow. In the tool bar and in the <i>Text</i> tab; exported to PNG, PDF, SVG and TikZ.</span></li>
         <li><span><b>Figure width</b> (Export tab): APS one column 8.6 cm, two columns 17.8 cm, thesis 15 cm or custom. PNG / PDF / SVG come out at that size, TikZ is scaled to it, and a dashed box on the canvas shows the real width.</span></li>
         <li><span><b>TikZ for equations</b>: the drawing sits on the maths axis and the labels take the font size of your text.</span></li>
@@ -11995,12 +11996,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if(ctxSig && ctxBar.classList.contains('show') && !tunePos && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
           ctxBar.classList.add('glide'); clearTimeout(ctxBar._gl); ctxBar._gl = setTimeout(()=> ctxBar.classList.remove('glide'), 320);
         }
+        setTimeout(placeSoon, 0);   // once more when the frame of the new selection is in its place
         ctxSig = sig; const tn = sk.k === 'multi' ? '' : tuneHTML(sk); ctxBar.innerHTML = buildCtx(sk) + tn; ctxBar.classList.toggle('has-tune', !!tn); setTune((tuneOpen || (tunePinned && tuneWanted)) && !!tn, true); }
       syncCtxValues(sk);
       const show = selOverlay.classList.contains('show') && !busyNow();
       if(!show){ ctxBar.classList.remove('show'); return; }
       ctxBar.classList.add('show');
       const fr = selOverlay.querySelector('.sel-frame').getBoundingClientRect(), o = canvasOuter.getBoundingClientRect();
+      { const F = canvasFreeBounds(false); ctxBar.style.maxWidth = Math.max(236, F.right - F.left - 20) + 'px'; ctxBar.style.width = 'max-content'; ctxBar.style.flexWrap = 'wrap'; }   // narrow window: two rows, never over the panels
       const w = ctxBar.offsetWidth, h = ctxBar.offsetHeight;
       const ovB = parseFloat(getComputedStyle(document.body).getPropertyValue('--ov-b')) || 0; // bars drawn over the canvas
       const FB = canvasFreeBounds(false); // never over the side panels, the dock or the bars
@@ -12620,11 +12623,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       @media (max-width: 700px) {
         body.ui-studio .tool-dock { zoom: .9; }
+        .toast-host { width: calc(100vw - 32px); } .toast { white-space: normal; max-width: 100%; border-radius: 18px; }
         body.ui-studio .zoom-controls { zoom: .88; }
         body.ui-studio .fs-handle { left: 14px; transform: none; } body.ui-studio.drawer-open .fs-handle { transform: translateY(10px); }
         body.ui-studio .fs-handle kbd { display: none; }
         body.ui-studio .app-footer { display: none; }
       }
+      @media (max-width: 430px) { body.ui-studio .tool-dock { zoom: .82; } }
     `;
     document.head.appendChild(st);
   })();

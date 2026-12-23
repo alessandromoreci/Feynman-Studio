@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <sub>Version 3.2.2 · free, MIT licence · one HTML file · no installation, no account</sub>
+  <sub>Version 1.0.0 · free, MIT licence · one HTML file · no installation, no account</sub>
 </p>
 
 <p align="center">
@@ -176,15 +176,15 @@ The full list is in the app, under the keyboard button at the bottom right.
 
 ## Cite us
 
-If Feynman Studio drew the figures of your paper or thesis, please cite it. The DOI of version 3.2.2 is [10.5281/zenodo.25547130](https://doi.org/10.5281/zenodo.25547130).
+If Feynman Studio drew the figures of your paper or thesis, please cite it. The DOI of Feynman Studio is [10.5281/zenodo.25544925](https://doi.org/10.5281/zenodo.25544925).
 
 ```bibtex
 @misc{FeynmanStudio,
   author       = {Moreci, Alessandro and Stefanucci, Gianluca},
   title        = {{Feynman Studio}: an editor for many-body {F}eynman diagrams},
   year         = {2026},
-  version      = {3.2.2},
-  doi          = {10.5281/zenodo.25547130},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25544925},
   howpublished = {\url{https://feynman-studio.pages.dev}},
   note         = {Source: \url{https://github.com/alessandromoreci/Feynman-Studio}}
 }
